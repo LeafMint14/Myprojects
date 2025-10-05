@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REST API Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User Management System</h1>
+        
+        <!-- User Form -->
+        <div class="form-section">
+            <h2 id="form-title">Add New User</h2>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="status">Status:</label>
+                    <select id="status">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Add User</button>
+                    <button type="button" id="cancelBtn" style="display: none;">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Users List -->
+        <div class="users-section">
+            <h2>Users</h2>
+            <button onclick="loadUsers()" class="refresh-btn">Refresh Users</button>
+            <div id="usersList" class="users-list"></div>
+        </div>
+
+        <!-- API Response -->
+        <div class="response-section">
+            <h2>API Response</h2>
+            <pre id="apiResponse"></pre>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
